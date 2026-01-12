@@ -16,7 +16,7 @@ public abstract class WorkoutDatabase extends RoomDatabase {
             instance = Room.databaseBuilder(context.getApplicationContext(),
                             WorkoutDatabase.class, "workout_database")
                     .fallbackToDestructiveMigration()
-                    .allowMainThreadQueries() // Nota: Untuk projek besar gunakan Background Thread
+                    .allowMainThreadQueries()
                     .build();
         }
         return instance;

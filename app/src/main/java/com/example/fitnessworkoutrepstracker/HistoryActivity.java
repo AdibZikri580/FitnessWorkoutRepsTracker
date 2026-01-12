@@ -28,18 +28,18 @@ public class HistoryActivity extends AppCompatActivity {
 
         db = WorkoutDatabase.getInstance(this);
 
-        // 1. Inisialisasi Butang Back
+        // Back button
         btnBack = findViewById(R.id.btnBackToMain);
         btnBack.setOnClickListener(v -> finish());
 
-        // 2. Setup RecyclerView
+        //Setup RecyclerView
         recyclerView = findViewById(R.id.rvHistory);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         adapter = new WorkoutAdapter();
         recyclerView.setAdapter(adapter);
 
-        // 3. Set Listener untuk Edit dan Delete
+        //Set Listener untuk Edit dan Delete
         adapter.setOnItemClickListener(new WorkoutAdapter.OnItemClickListener() {
             @Override
             public void onEditClick(Workout workout) {
@@ -52,7 +52,7 @@ public class HistoryActivity extends AppCompatActivity {
             }
         });
 
-        // 4. Observe Data
+        //Observe Data
         db.workoutDao().getAllWorkouts().observe(this, workouts -> {
             if (workouts != null) {
                 adapter.setWorkoutList(workouts);
@@ -60,14 +60,14 @@ public class HistoryActivity extends AppCompatActivity {
         });
     }
 
-    // Fungsi Pop-up untuk Edit Data dengan Dropdown
+    //Fungsi Pop-up untuk Edit Data dengan Dropdown
     private void showEditDialog(Workout workout) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setTitle("Kemaskini Senaman");
 
         View view = LayoutInflater.from(this).inflate(R.layout.dialog_edit_workout, null);
 
-        // Inisialisasi View dalam Dialog
+        //Inisialisasi View dalam Dialog
         AutoCompleteTextView autoCompleteEdit = view.findViewById(R.id.autoCompleteEditExercise);
         TextInputLayout layoutEditOther = view.findViewById(R.id.layoutEditOther);
         EditText etEditOther = view.findViewById(R.id.etEditOther);
@@ -84,7 +84,7 @@ public class HistoryActivity extends AppCompatActivity {
         ArrayAdapter<String> adapterItems = new ArrayAdapter<>(this, R.layout.list_item, exerciseItems);
         autoCompleteEdit.setAdapter(adapterItems);
 
-        // Logik Semak Data Sedia Ada: Adakah ia dalam senarai dropdown?
+        // Check adakah item ada dalam dropdown
         boolean isFoundInList = false;
         for (String item : exerciseItems) {
             if (item.equals(workout.getExerciseName())) {
@@ -102,7 +102,7 @@ public class HistoryActivity extends AppCompatActivity {
             etEditOther.setText(workout.getExerciseName());
         }
 
-        // Listener untuk pilihan dropdown di dalam dialog
+        //Listener untuk pilihan dropdown di dalam dialog
         autoCompleteEdit.setOnItemClickListener((parent, v, position, id) -> {
             String selected = parent.getItemAtPosition(position).toString();
             if (selected.equals("Lain-lain")) {
@@ -134,13 +134,13 @@ public class HistoryActivity extends AppCompatActivity {
                 return;
             }
 
-            // Kemaskini objek workout
+            //Kemaskini objek workout
             workout.setExerciseName(finalName);
             workout.setSets(Integer.parseInt(etSets.getText().toString()));
             workout.setReps(Integer.parseInt(etReps.getText().toString()));
             workout.setDuration(Integer.parseInt(etDur.getText().toString()));
 
-            // Simpan perubahan ke Database
+            //Simpan perubahan ke Database
             new Thread(() -> {
                 db.workoutDao().update(workout);
                 runOnUiThread(() -> Toast.makeText(this, "Berjaya dikemaskini!", Toast.LENGTH_SHORT).show());

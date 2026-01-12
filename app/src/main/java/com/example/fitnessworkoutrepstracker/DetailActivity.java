@@ -21,7 +21,7 @@ public class DetailActivity extends AppCompatActivity {
         int sets = getIntent().getIntExtra("SETS", 0);
         int reps = getIntent().getIntExtra("REPS", 0);
 
-        // Set pada TextView
+        //Set pada TextView
         tvName.setText(name);
         tvStats.setText(sets + " Sets x " + reps + " Reps");
 

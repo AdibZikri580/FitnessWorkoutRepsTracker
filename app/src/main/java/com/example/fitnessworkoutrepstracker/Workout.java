@@ -23,7 +23,7 @@ public class Workout {
         this.dateMillis = dateMillis;
     }
 
-    // --- GETTERS ---
+    //Setter getter
     public int getId() { return id; }
     public String getExerciseName() { return exerciseName; }
     public int getSets() { return sets; }
@@ -31,7 +31,6 @@ public class Workout {
     public int getDuration() { return duration; }
     public long getDateMillis() { return dateMillis; }
 
-    // --- SETTERS (Penting untuk fungsi Edit) ---
     public void setId(int id) {
         this.id = id;
     }

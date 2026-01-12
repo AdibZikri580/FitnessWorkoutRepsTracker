@@ -14,7 +14,7 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutAdapter.WorkoutH
     private List<Workout> workouts = new ArrayList<>();
     private OnItemClickListener listener; // Tambah listener untuk Edit/Delete
 
-    // Interface untuk berkomunikasi dengan Activity
+    //
     public interface OnItemClickListener {
         void onEditClick(Workout workout);
         void onDeleteClick(Workout workout);
@@ -39,14 +39,14 @@ public class WorkoutAdapter extends RecyclerView.Adapter<WorkoutAdapter.WorkoutH
         holder.tvDetails.setText(current.getSets() + " Sets x " + current.getReps() +
                 " Reps (" + current.getDuration() + " min)");
 
-        // Logik klik ikon Edit
+        //Butang edit
         holder.ivEdit.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onEditClick(current);
             }
         });
 
-        // Logik klik ikon Delete
+        //Butang delete
         holder.ivDelete.setOnClickListener(v -> {
             if (listener != null) {
                 listener.onDeleteClick(current);

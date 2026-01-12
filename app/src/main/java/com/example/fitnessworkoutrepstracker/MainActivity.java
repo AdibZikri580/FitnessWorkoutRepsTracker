@@ -46,12 +46,12 @@ public class MainActivity extends AppCompatActivity {
         btnSave = findViewById(R.id.btnSave);
         recyclerView = findViewById(R.id.recyclerView);
 
-        // Inisialisasi untuk Dropdown
+        // Dropdown
         autoCompleteExercise = findViewById(R.id.autoCompleteExercise);
         layoutOtherExercise = findViewById(R.id.layoutOtherExercise);
         etOtherExercise = findViewById(R.id.etOtherExercise);
 
-        // 2. Setup Dropdown List
+        //Setup Dropdown List
         String[] exerciseItems = {
                 "Push Up", "Sit Up", "Squat", "Plank", "Lunge",
                 "Burpees", "Bench Press", "Deadlift", "Pull Up", "Dips",
@@ -61,7 +61,7 @@ public class MainActivity extends AppCompatActivity {
         ArrayAdapter<String> adapterItems = new ArrayAdapter<>(this, R.layout.list_item, exerciseItems);
         autoCompleteExercise.setAdapter(adapterItems);
 
-        // Logik apabila item dropdown dipilih
+        //Item di pilih
         autoCompleteExercise.setOnItemClickListener((parent, view, position, id) -> {
             selectedExercise = parent.getItemAtPosition(position).toString();
             if (selectedExercise.equals("Lain-lain")) {
@@ -73,10 +73,10 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 3. Inisialisasi Database
+        //Inisialisasi Database
         db = WorkoutDatabase.getInstance(this);
 
-        // 4. Setup RecyclerView
+        //Setup RecyclerView
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         adapter = new WorkoutAdapter();
         recyclerView.setAdapter(adapter);
@@ -87,7 +87,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 5. Logik Butang Simpan
+        // Save button
         btnSave.setOnClickListener(v -> {
             String finalName;
             // Tentukan nama senaman berdasarkan dropdown
@@ -109,7 +109,7 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // 6. Navigasi ke Sejarah
+        //Butang ke sejarah
         cardWeekly.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, HistoryActivity.class);
             startActivity(intent);
